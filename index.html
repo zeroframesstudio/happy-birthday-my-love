@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday ❤️ | Our First Birthday Together</title>
+    
+    <!-- ==================== GOOGLE FONTS ==================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Great+Vibes&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ==================== STYLESHEET ==================== -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ==================== FLOATING BACKGROUND HEARTS ==================== -->
+    <!-- Subtle ambient hearts floating in the background -->
+    <div id="floating-hearts-bg" class="floating-hearts-bg" aria-hidden="true"></div>
+
+    <!-- ==================== SECTION 1: LOADING SCREEN ==================== -->
+    <!-- Elegant minimal loader that fades out after page load -->
+    <div id="loading-screen" class="loading-screen" role="status" aria-label="Loading memory gallery">
+      <div class="loading-content">
+        <div class="loading-heart" aria-hidden="true">❤️</div>
+        <p class="loading-text">Made with ❤️</p>
+      </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+    <main id="main-content" class="main-content">
+      <!-- ==================== SECTION 2: HERO ==================== -->
+      <!-- Full-screen romantic greeting with smooth scroll to birthday letter -->
+      <section id="hero" class="hero-section" aria-labelledby="hero-title">
+        <div class="hero-container">
+          <div class="hero-badge">Our First Year</div>
+          <h1 id="hero-title" class="hero-heading">Happy Birthday ❤️</h1>
+          <p class="hero-subtitle">
+            This is our first birthday together, and I wanted to make something special just for you.
+          </p>
+          <div class="hero-action">
+            <a href="#birthday-letter" id="start-btn" class="btn-primary" role="button">
+              <span>Start</span>
+              <span class="btn-icon" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: BIRTHDAY LETTER ==================== -->
+      <!-- Luxury paper-style birthday card with heartfelt placeholder text -->
+      <section id="birthday-letter" class="letter-section scroll-fade" aria-labelledby="letter-title">
+        <div class="letter-container">
+          <div class="paper-card">
+            <!-- Decorative Seal / Stamp -->
+            <div class="letter-stamp" aria-hidden="true">❤️</div>
+
+            <h2 id="letter-title" class="letter-salutation">My Dearest,</h2>
+
+            <div class="letter-body">
+              <p>
+                Happy Birthday, my love. Celebrating your birthday with you for the very first time is a moment I will treasure forever. Since you walked into my life, everything has felt warmer, brighter, and more meaningful.
+              </p>
+              <p>
+                You bring so much kindness, laughter, and grace into every day we share. I wanted to build this little corner of the web just for you — a small token of how much you mean to me and a place to hold the start of our story.
+              </p>
+              <p>
+                Thank you for being exactly who you are. I hope today brings you as much happiness as you give to everyone around you.
+              </p>
+            </div>
+
+            <div class="letter-signoff">
+              <p class="signoff-text">Forever &amp; Always,</p>
+              <p class="signoff-signature">Yours ❤️</p>
+            </div>
+          </div>
+
+          <!-- ==================== OUR MEMORY BOX BUTTON ==================== -->
+          <!-- Triggers the magical full-screen scrapbook photo collage -->
+          <div class="last-surprise-wrapper">
+            <button id="last-surprise-btn" class="last-surprise-btn" type="button" aria-label="Open Our Memory Box collage">
+              <span>📸 Our Memory Box ❤️</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: FINAL SECTION ==================== -->
+      <!-- Celebration finale with heart animation, message, and replay button -->
+      <section id="final-section" class="final-section scroll-fade" aria-labelledby="final-title">
+        <!-- Confetti Animation Layer -->
+        <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+        <div class="final-container">
+          <!-- Large Heart Animation -->
+          <div class="large-heart-wrapper" aria-hidden="true">
+            <div id="celebration-heart" class="large-heart">❤️</div>
+          </div>
+
+          <h2 id="final-title" class="final-heading">Happy Birthday ❤️</h2>
+          <p class="final-subheading">Our first birthday together.</p>
+          <p class="final-message">
+            I hope this is only the first of many birthdays we'll celebrate together.
+          </p>
+
+          <div class="final-actions">
+            <button id="replay-btn" class="replay-btn" type="button" aria-label="Replay our story from the top">
+              Replay Our Story
+            </button>
+            <button id="secret-btn" class="secret-btn" type="button" aria-label="Open my secret love note to you">
+              <span>💌 Open Secret Note</span>
+            </button>
+          </div>
+
+          <!-- ==================== HIDDEN SURPRISE NOTE MODAL ==================== -->
+          <!-- Romantic envelope opening animation revealing cream paper stationery letter -->
+          <div id="secret-note-modal" class="secret-note-modal" aria-hidden="true" role="dialog" aria-labelledby="secret-title">
+            <div class="secret-note-backdrop" id="secret-backdrop"></div>
+            
+            <!-- Centered envelope container that orchestrates the opening and sliding paper -->
+            <div class="secret-envelope-wrapper" id="secret-envelope-wrapper">
+              <div class="secret-envelope" id="secret-envelope">
+                <div class="envelope-body-back"></div>
+                
+                <!-- Cream stationery paper letter that slides out -->
+                <div class="envelope-paper-card" id="envelope-paper-card">
+                  <div class="secret-note-stamp" aria-hidden="true">
+                    <div class="seal-circle">
+                      <span class="seal-icon">❤️</span>
+                    </div>
+                  </div>
+                  
+                  <h3 id="secret-title" class="secret-handwritten-title">💌 My Secret</h3>
+                  
+                  <div class="secret-paper-content" id="secret-paper-content">
+                    <p class="secret-paper-line">I started this year thinking,</p>
+                    <p class="secret-paper-quote">"Chorh... ab koi nahi chahiye mujhe."</p>
+                    <p class="secret-paper-line">
+                      But on 28 January, exactly at 8:15 PM,<br />
+                      you suddenly entered my life.
+                    </p>
+                    <p class="secret-paper-line">Aur uss din ke baad...</p>
+                    <p class="secret-paper-highlight">Bas tum hi chahiye mujhe. 💓😘</p>
+                  </div>
+                  
+                  <div class="secret-paper-signoff" id="secret-paper-signoff">
+                    <p class="secret-signoff-label">Forever Yours,</p>
+                    <p class="secret-signoff-name">Om ❤️</p>
+                  </div>
+                  
+                  <button id="close-secret-btn" class="close-secret-btn" type="button" aria-label="Close note">
+                    Close ❤️
+                  </button>
+                </div>
+
+                <!-- Envelope front pocket -->
+                <div class="envelope-body-front"></div>
+                <!-- Envelope top flap -->
+                <div class="envelope-top-flap" id="envelope-top-flap"></div>
+                <!-- Wax seal on the envelope flap -->
+                <div class="envelope-wax-seal" id="envelope-wax-seal">❤️</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== ONE LAST SURPRISE COLLAGE MODAL ==================== -->
+          <!-- Fullscreen scrapbook photo collage that animates exactly 8 memory polaroids -->
+          <div id="collage-modal" class="collage-modal" aria-hidden="true" role="dialog" aria-labelledby="collage-birthday">
+            <div class="collage-backdrop" id="collage-backdrop"></div>
+            <button id="close-collage-btn" class="close-collage-btn" type="button" aria-label="Close photo collage">
+              ✕
+            </button>
+            <div id="collage-center-heart" class="collage-center-heart" aria-hidden="true">❤️</div>
+            <div id="collage-items-container" class="collage-items-container"></div>
+            <div id="collage-text-container" class="collage-text-container">
+              <div class="collage-text-card">
+                <p class="collage-quote">Every picture with you is my favorite memory. ❤️</p>
+                <h2 id="collage-birthday" class="collage-birthday">Happy Birthday ❤️</h2>
+                <div class="collage-signoff">
+                  <p class="collage-signoff-label">Forever Yours,</p>
+                  <p class="collage-signoff-name">Om ❤️</p>
+                </div>
+                <div class="collage-actions">
+                  <button id="replay-collage-btn" class="replay-collage-btn" type="button">
+                    Replay Memories
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-content">
+        <p>Made with ❤️ by Me</p>
+      </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script src="script.js" defer></script>
+  </body>
+</html>

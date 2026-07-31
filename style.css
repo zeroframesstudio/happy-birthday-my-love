@@ -1,0 +1,1385 @@
+/* ==========================================================================
+   HAPPY BIRTHDAY ❤️ — OUR FIRST BIRTHDAY TOGETHER
+   A handcrafted digital love letter
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CSS VARIABLES & DESIGN TOKENS
+   ========================================================================== */
+:root {
+  /* Warm Cozy Palette */
+  --bg-cream: #FFF9F5;
+  --bg-cream-soft: #FFFDF9;
+  --bg-paper: #FFF8F0;
+  --dusty-rose: #E8A0BF;
+  --dusty-rose-deep: #D47A9E;
+  --dusty-rose-light: #F7D6E4;
+  --warm-beige: #F4ECE6;
+  --warm-beige-dark: #E6D7CE;
+  --card-white: #FFFFFF;
+  --text-primary: #3D3337;
+  --text-secondary: #6D5E65;
+  --text-muted: #9D8C94;
+  --tape-color: rgba(255, 251, 245, 0.78);
+
+  /* Typography */
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-script: 'Great Vibes', cursive, serif;
+
+  /* Dimensions & Shapes */
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 9999px;
+
+  /* Shadows — Soft, warm, cozy ambient glow */
+  --shadow-sm: 0 4px 18px -3px rgba(232, 160, 191, 0.14), 0 2px 6px -2px rgba(61, 51, 55, 0.04);
+  --shadow-md: 0 18px 40px -10px rgba(232, 160, 191, 0.22), 0 6px 18px -6px rgba(61, 51, 55, 0.06);
+  --shadow-lg: 0 30px 65px -14px rgba(232, 160, 191, 0.30), 0 0 0 1px rgba(232, 160, 191, 0.18);
+  --shadow-paper: 0 35px 75px -15px rgba(212, 122, 158, 0.30), 0 12px 30px -8px rgba(61, 51, 55, 0.09);
+  --shadow-tape: 0 3px 8px rgba(61, 51, 55, 0.08);
+
+  /* Slow, Emotional Easing Curves */
+  --transition-slow: all 2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   2. GLOBAL RESET & BASE STYLES
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  /* Subtle warm stationery texture effect */
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(247, 214, 228, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(244, 236, 230, 0.45) 0%, transparent 50%);
+}
+
+/* Soft ambient glowing light spots on the page background */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  transition: opacity 1.5s ease;
+}
+
+body::before {
+  top: -10%;
+  left: -8%;
+  width: 58vw;
+  height: 58vw;
+  background: radial-gradient(circle, var(--dusty-rose-light) 0%, transparent 70%);
+  animation: ambientBreathe 14s infinite ease-in-out alternate;
+}
+
+body::after {
+  bottom: -10%;
+  right: -8%;
+  width: 62vw;
+  height: 62vw;
+  background: radial-gradient(circle, #FDECE5 0%, transparent 70%);
+  animation: ambientBreathe 18s infinite ease-in-out alternate-reverse;
+}
+
+@keyframes ambientBreathe {
+  0% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08) translate(15px, -10px);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(0.96) translate(-10px, 15px);
+    opacity: 0.5;
+  }
+}
+
+/* Selection highlight */
+::selection {
+  background-color: var(--dusty-rose-light);
+  color: var(--text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   3. FLOATING GLOWING HEARTS & SOFT LIGHT PARTICLES (AMBIENT SCRAPBOOK MAGIC)
+   ========================================================================== */
+.floating-hearts-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.floating-heart-particle {
+  position: absolute;
+  color: var(--dusty-rose);
+  opacity: 0;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: floatDreamy linear infinite;
+}
+
+/* Glowing Bokeh Light Orbs */
+.floating-heart-particle.particle-orb {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 160, 191, 0.45) 0%, rgba(247, 214, 228, 0) 70%);
+  filter: blur(8px);
+}
+
+/* Delicate Sparkles and Soft Hearts */
+.floating-heart-particle.particle-heart {
+  filter: drop-shadow(0 4px 14px rgba(232, 160, 191, 0.45));
+}
+
+@keyframes floatDreamy {
+  0% {
+    transform: translateY(105vh) scale(0.65) rotate(-10deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--max-opacity, 0.4);
+  }
+  85% {
+    opacity: var(--max-opacity, 0.4);
+  }
+  100% {
+    transform: translateY(-15vh) scale(1.15) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   4. LOADING SCREEN (SOFT EMOTIONAL INTRO)
+   ========================================================================== */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.2s;
+}
+
+.loading-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.loading-heart {
+  font-size: 3rem;
+  animation: gentleBeat 1.8s infinite ease-in-out;
+  filter: drop-shadow(0 12px 25px rgba(232, 160, 191, 0.55));
+}
+
+.loading-text {
+  font-family: var(--font-script);
+  font-size: 2.4rem;
+  color: var(--dusty-rose-deep);
+  letter-spacing: 0.04em;
+}
+
+@keyframes gentleBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.16);
+  }
+}
+
+/* ==========================================================================
+   5. MAIN CONTENT WRAPPER & SLOW, EMOTIONAL SCROLL REVEAL
+   ========================================================================== */
+.main-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Scroll reveal initial state — elements slide upward smoothly with slow cubic easing */
+.scroll-fade {
+  opacity: 0;
+  transform: translateY(50px) scale(0.97);
+  transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(var(--card-tilt, 0deg));
+}
+
+/* ==========================================================================
+   6. SECTION 2: HERO (ROMANTIC FIRST-YEAR GREETING WITH ENTRANCE SEQUENCE)
+   ========================================================================== */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem 2rem 5rem;
+  text-align: center;
+  position: relative;
+}
+
+.hero-container {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.85rem;
+}
+
+/* Hero elements start hidden and animate in sequentially */
+.hero-badge,
+.hero-heading,
+.hero-subtitle,
+.hero-action {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+/* Emotional Hero Entrance Animations triggered by JS `.hero-ready` */
+.hero-ready .hero-badge {
+  animation: heroFadeDown 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+.hero-ready .hero-heading {
+  animation: heroBloom 2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+.hero-ready .hero-subtitle {
+  animation: heroFadeUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.95s forwards;
+}
+
+.hero-ready .hero-action {
+  animation: heroFadeUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
+}
+
+@keyframes heroFadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.4rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(232, 160, 191, 0.4);
+  border-radius: var(--radius-pill);
+  color: var(--dusty-rose-deep);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+}
+
+.hero-heading {
+  font-family: var(--font-script);
+  font-size: clamp(4.2rem, 9.5vw, 7.2rem);
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-shadow: 0 12px 35px rgba(232, 160, 191, 0.22);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.12rem, 2.4vw, 1.4rem);
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+.hero-action {
+  margin-top: 1.25rem;
+}
+
+/* ==========================================================================
+   7. BUTTONS (MICRO-INTERACTIONS, SHIMMER & GLOW AURA)
+   ========================================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.1rem 2.8rem;
+  background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--dusty-rose-deep) 100%);
+  color: var(--card-white);
+  font-weight: 500;
+  font-size: 1.08rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 14px 32px -6px rgba(232, 160, 191, 0.55);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Subtle Shimmer Sheen on Hover */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transition: left 0.7s ease;
+  z-index: -1;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.025);
+  box-shadow: 0 22px 45px -8px rgba(212, 122, 158, 0.68);
+}
+
+.btn-primary:hover::after {
+  left: 100%;
+}
+
+.btn-primary:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.btn-icon {
+  font-size: 1.15rem;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover .btn-icon {
+  transform: translateY(4px);
+}
+
+/* ==========================================================================
+   8. SECTION 3: BIRTHDAY LETTER (REAL STATIONERY PAPER ON A DESK)
+   ========================================================================== */
+.letter-section {
+  padding: 10vh 1.5rem 14vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.letter-container {
+  width: 100%;
+  max-width: 760px;
+}
+
+/* Warm Paper Card placed on a desk with realistic cotton stationery texture & shadows */
+.paper-card {
+  background: linear-gradient(160deg, var(--bg-cream-soft) 0%, #FFF4EB 100%);
+  border-radius: var(--radius-lg);
+  padding: clamp(3rem, 7vw, 5rem) clamp(2.2rem, 7vw, 4.5rem);
+  box-shadow: var(--shadow-paper);
+  border: 1px solid rgba(232, 160, 191, 0.28);
+  position: relative;
+  overflow: hidden;
+  /* Subtle cotton paper fiber texture */
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(232, 160, 191, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(244, 236, 230, 0.4) 0%, transparent 40%);
+}
+
+/* Subtle inner warm frame line like bespoke stationery */
+.paper-card::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  border: 1px dashed rgba(212, 122, 158, 0.35);
+  border-radius: calc(var(--radius-lg) - 6px);
+  pointer-events: none;
+}
+
+.letter-stamp {
+  position: absolute;
+  top: 2.2rem;
+  right: 2.8rem;
+  font-size: 2.2rem;
+  filter: drop-shadow(0 6px 14px rgba(212, 122, 158, 0.4));
+  user-select: none;
+  animation: gentleStampFloat 4s infinite ease-in-out;
+}
+
+@keyframes gentleStampFloat {
+  0%, 100% {
+    transform: rotate(6deg) scale(1);
+  }
+  50% {
+    transform: rotate(10deg) scale(1.08);
+  }
+}
+
+.letter-salutation {
+  font-family: var(--font-script);
+  font-size: clamp(2.8rem, 6.5vw, 3.8rem);
+  font-weight: 400;
+  color: var(--dusty-rose-deep);
+  margin-bottom: 2rem;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+  color: var(--text-primary);
+  font-size: clamp(1.06rem, 2vw, 1.2rem);
+  font-weight: 300;
+  line-height: 2.05;
+  position: relative;
+  z-index: 1;
+}
+
+.letter-signoff {
+  margin-top: 3.5rem;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  position: relative;
+  z-index: 1;
+}
+
+.signoff-text {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.signoff-signature {
+  font-family: var(--font-script);
+  font-size: clamp(2.5rem, 5.5vw, 3.4rem);
+  color: var(--dusty-rose-deep);
+  line-height: 1.2;
+}
+
+/* One Last Surprise Button Wrapper & Styling */
+.last-surprise-wrapper {
+  margin-top: 4.5rem;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.last-surprise-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15rem 3.2rem;
+  background: linear-gradient(135deg, var(--dusty-rose-deep) 0%, #C8618E 100%);
+  color: var(--card-white);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  font-weight: 500;
+  font-size: 1.12rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 16px 38px -6px rgba(212, 122, 158, 0.65);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.last-surprise-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transition: left 0.7s ease;
+}
+
+.last-surprise-btn:hover {
+  background: linear-gradient(135deg, #C8618E 0%, #B24E7A 100%);
+  transform: translateY(-4px) scale(1.035);
+  box-shadow: 0 24px 50px -8px rgba(212, 122, 158, 0.8);
+}
+
+.last-surprise-btn:hover::after {
+  left: 100%;
+}
+
+.last-surprise-btn:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* ==========================================================================
+   9. SECTION 4: FINAL CELEBRATION & HIDDEN SURPRISE BUTTON
+   ========================================================================== */
+.final-section {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.5rem 10rem;
+  text-align: center;
+  position: relative;
+}
+
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  will-change: transform, opacity;
+}
+
+.final-container {
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.large-heart-wrapper {
+  margin-bottom: 0.5rem;
+}
+
+.large-heart {
+  font-size: clamp(4.5rem, 11vw, 6rem);
+  display: inline-block;
+  animation: heartPulseWarm 2.4s infinite ease-in-out;
+  filter: drop-shadow(0 18px 35px rgba(232, 160, 191, 0.5));
+}
+
+@keyframes heartPulseWarm {
+  0%, 100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.18);
+  }
+  45% {
+    transform: scale(1.05);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+}
+
+.final-heading {
+  font-family: var(--font-script);
+  font-size: clamp(3.6rem, 8.5vw, 5.8rem);
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.final-subheading {
+  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+  color: var(--dusty-rose-deep);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.final-message {
+  font-size: clamp(1.08rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  font-weight: 300;
+  line-height: 1.95;
+  max-width: 560px;
+}
+
+.final-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.replay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.4rem;
+  background-color: var(--card-white);
+  color: var(--dusty-rose-deep);
+  border: 1.5px solid rgba(232, 160, 191, 0.5);
+  font-weight: 500;
+  font-size: 1.02rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+}
+
+.replay-btn:hover {
+  background-color: var(--dusty-rose);
+  color: var(--card-white);
+  border-color: var(--dusty-rose);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+
+.replay-btn:active {
+  transform: translateY(-1px);
+}
+
+/* Secret Love Note Button — Soft luxury secondary highlight */
+.secret-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.4rem;
+  background: linear-gradient(135deg, #FFFDF9 0%, #FFF3EB 100%);
+  color: var(--dusty-rose-deep);
+  border: 1.5px solid var(--dusty-rose-deep);
+  font-weight: 500;
+  font-size: 1.02rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 24px -4px rgba(212, 122, 158, 0.3);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.secret-btn:hover {
+  background: linear-gradient(135deg, var(--dusty-rose-deep) 0%, #C65D8A 100%);
+  color: var(--card-white);
+  border-color: var(--dusty-rose-deep);
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 16px 36px -6px rgba(212, 122, 158, 0.55);
+}
+
+.secret-btn:active {
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   10. HIDDEN SURPRISE NOTE MODAL (ROMANTIC REVEAL)
+   ========================================================================== */
+.secret-note-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.8s;
+}
+
+.secret-note-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.secret-note-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(36, 27, 31, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ==================== ROMANTIC ENVELOPE & CREAM STATIONERY CARD ==================== */
+.secret-envelope-wrapper {
+  position: relative;
+  z-index: 10;
+  width: clamp(300px, 92vw, 450px);
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.secret-envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #E89BB9;
+  border-radius: 12px;
+  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.4);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+/* Back interior of envelope */
+.envelope-body-back {
+  position: absolute;
+  inset: 0;
+  background: #D87A9E;
+  border-radius: 12px;
+  z-index: 1;
+}
+
+/* Front pocket of envelope */
+.envelope-body-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 72%;
+  background: linear-gradient(135deg, #EEA5C1 0%, #E38CAE 100%);
+  clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 0 0 12px 12px;
+  z-index: 10;
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Top triangular flap that opens */
+.envelope-top-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(180deg, #E89BB9 0%, #DF8EAD 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 85%);
+  border-radius: 12px 12px 0 0;
+  transform-origin: top center;
+  z-index: 15;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  backface-visibility: hidden;
+}
+
+/* Wax seal on flap */
+.envelope-wax-seal {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #B53258 0%, #8C1C3E 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFF;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 14px rgba(140, 28, 62, 0.6), 0 0 0 2px rgba(255, 255, 255, 0.35);
+  z-index: 20;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Flap opening state */
+.secret-envelope.is-opening .envelope-top-flap {
+  transform: rotateX(180deg);
+}
+
+.secret-envelope.is-opening .envelope-wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+}
+
+/* When letter slides out, softly fade back envelope so focus is on the stationery */
+.secret-envelope.letter-out {
+  background: transparent;
+  box-shadow: none;
+}
+
+.secret-envelope.letter-out .envelope-body-back,
+.secret-envelope.letter-out .envelope-body-front,
+.secret-envelope.letter-out .envelope-top-flap {
+  opacity: 0.12;
+  transition: opacity 0.8s ease;
+}
+
+/* ==================== CREAM STATIONERY PAPER CARD ==================== */
+.envelope-paper-card {
+  position: absolute;
+  top: 25px;
+  left: 6%;
+  width: 88%;
+  height: 230px;
+  background: linear-gradient(155deg, #FFFDF9 0%, #FFF5ED 100%);
+  border-radius: 20px;
+  padding: clamp(2rem, 5vw, 3.2rem) clamp(1.6rem, 5vw, 2.8rem);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(232, 160, 191, 0.4);
+  border: 1px solid rgba(232, 160, 191, 0.4);
+  z-index: 5;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(35px) scale(0.85);
+  transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.9s ease,
+              top 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+              left 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+              width 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+              height 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+/* Elevated Stationery Card state when slid out */
+.secret-envelope.letter-out .envelope-paper-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: clamp(310px, 90vw, 540px);
+  height: auto;
+  max-height: 88vh;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+/* Stamp inside paper */
+.secret-note-stamp {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.8rem;
+  font-size: 1.6rem;
+  filter: drop-shadow(0 4px 10px rgba(212, 122, 158, 0.35));
+}
+
+/* Handwritten Title ("💌 My Secret") */
+.secret-handwritten-title {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2.6rem, 7vw, 3.4rem);
+  color: var(--dusty-rose-deep);
+  margin-bottom: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Paper text content */
+.secret-paper-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  font-size: clamp(1.02rem, 1.8vw, 1.15rem);
+  color: var(--text-primary);
+  font-weight: 300;
+  line-height: 1.85;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s ease 0.15s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+
+.secret-paper-line {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.secret-paper-quote {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.7rem, 4.8vw, 2.2rem);
+  color: var(--dusty-rose-deep);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0.2rem 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid rgba(232, 160, 191, 0.5);
+}
+
+.secret-paper-highlight {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.3rem);
+  color: #C85A88;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 0.3rem;
+}
+
+/* Signoff */
+.secret-paper-signoff {
+  margin-top: 2rem;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.9s ease 0.3s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.secret-signoff-label {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.secret-signoff-name {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2.3rem, 6vw, 3rem);
+  color: var(--dusty-rose-deep);
+  font-weight: 700;
+}
+
+/* Close button inside modal */
+.close-secret-btn {
+  margin-top: 1.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2.2rem;
+  background: linear-gradient(135deg, var(--dusty-rose-deep) 0%, #C8618E 100%);
+  color: var(--card-white);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 0.98rem;
+  transition: var(--transition-smooth);
+  box-shadow: 0 10px 24px -4px rgba(212, 122, 158, 0.5);
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.secret-envelope.letter-visible .secret-handwritten-title,
+.secret-envelope.letter-visible .secret-paper-content,
+.secret-envelope.letter-visible .secret-paper-signoff,
+.secret-envelope.letter-visible .close-secret-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.close-secret-btn:hover {
+  background: linear-gradient(135deg, #C8618E 0%, #B24E7A 100%);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 30px -6px rgba(212, 122, 158, 0.7);
+}
+
+/* ==========================================================================
+   11. SITE FOOTER
+   ========================================================================== */
+.site-footer {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background-color: transparent;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-content {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   12. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 5rem 1.25rem 4rem;
+  }
+
+  .paper-card {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .letter-stamp {
+    top: 1.4rem;
+    right: 1.5rem;
+    font-size: 1.8rem;
+  }
+
+  .final-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .replay-btn,
+  .secret-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .secret-envelope.letter-out .envelope-paper-card {
+    width: 93vw;
+    padding: 1.8rem 1.4rem;
+    border-radius: 18px;
+    max-height: 86vh;
+  }
+
+  .secret-handwritten-title {
+    margin-bottom: 1rem;
+  }
+}
+
+/* ==========================================================================
+   13. ONE LAST SURPRISE — FULLSCREEN SCRAPBOOK COLLAGE
+   ========================================================================== */
+.collage-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 1.2s;
+  overflow: hidden;
+}
+
+.collage-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Background softly blurs and darkens */
+.collage-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(36, 27, 31, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 1;
+}
+
+.close-collage-btn {
+  position: absolute;
+  top: 2rem;
+  right: 2.2rem;
+  z-index: 30;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--card-white);
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: var(--transition-smooth);
+  backdrop-filter: blur(8px);
+}
+
+.close-collage-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1) rotate(90deg);
+}
+
+/* Small glowing heart in the center */
+.collage-center-heart {
+  position: absolute;
+  z-index: 5;
+  font-size: 3.5rem;
+  filter: drop-shadow(0 0 25px rgba(232, 160, 191, 0.9)) drop-shadow(0 0 45px rgba(232, 160, 191, 0.6));
+  animation: centerHeartGlow 1.6s infinite ease-in-out;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collage-center-heart.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes centerHeartGlow {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 22px rgba(232, 160, 191, 0.8));
+  }
+  50% {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 38px rgba(247, 214, 228, 1));
+  }
+}
+
+/* Container for all flying polaroid scrapbook images */
+.collage-items-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Individual Polaroid memory photo item in the scrapbook collage */
+.collage-photo-item {
+  position: absolute;
+  background-color: #FFFFFF;
+  padding: 10px 10px 24px 10px;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px -10px rgba(0, 0, 0, 0.42), 0 4px 14px rgba(232, 160, 191, 0.28);
+  overflow: hidden;
+  will-change: transform, opacity;
+  opacity: 0;
+  pointer-events: auto;
+  transition: transform 2.5s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.8s ease,
+              box-shadow 0.5s ease;
+  transform-origin: center center;
+}
+
+.collage-photo-item:hover {
+  z-index: 100 !important;
+  box-shadow: 0 28px 60px -8px rgba(232, 160, 191, 0.65), 0 0 0 2px rgba(232, 160, 191, 0.9);
+}
+
+.collage-photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+/* memory7.jpg has its subject positioned higher in the frame than the
+   other portrait photos, so the default centered crop clips the face.
+   Nudging just this photo's crop upward keeps it centered on the face
+   while every other polaroid keeps the default centered cover crop. */
+.collage-photo-item:nth-child(7) img {
+  object-position: center 20%;
+}
+
+/* Centered text banner that fades in after images land */
+.collage-text-container {
+  position: relative;
+  z-index: 20;
+  max-width: 620px;
+  width: 90%;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(25px) scale(0.95);
+  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.collage-text-container.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.collage-text-card {
+  background: rgba(255, 249, 245, 0.94);
+  padding: clamp(2.4rem, 6vw, 3.5rem) clamp(1.8rem, 5vw, 3.2rem);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 35px 80px -15px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(232, 160, 191, 0.4);
+  border: 1px solid rgba(232, 160, 191, 0.4);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.collage-quote {
+  font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+  color: var(--text-secondary);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.collage-birthday {
+  font-family: var(--font-script);
+  font-size: clamp(3rem, 7vw, 4.4rem);
+  color: var(--dusty-rose-deep);
+  line-height: 1.1;
+  font-weight: 400;
+  text-shadow: 0 8px 24px rgba(232, 160, 191, 0.28);
+  margin-top: 0.2rem;
+}
+
+.collage-signoff {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.collage-signoff-label {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.collage-signoff-name {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2.2rem, 5.5vw, 3rem);
+  color: var(--dusty-rose-deep);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.collage-actions {
+  margin-top: 0.85rem;
+}
+
+.replay-collage-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.8rem;
+  background: linear-gradient(135deg, var(--dusty-rose-deep) 0%, #C8618E 100%);
+  color: var(--card-white);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 1.05rem;
+  box-shadow: 0 12px 28px -4px rgba(212, 122, 158, 0.5);
+  transition: var(--transition-smooth);
+}
+
+.replay-collage-btn:hover {
+  background: linear-gradient(135deg, #C8618E 0%, #B24E7A 100%);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 38px -6px rgba(212, 122, 158, 0.7);
+}
+
+.replay-collage-btn:active {
+  transform: translateY(-1px);
+}
+
+/* Responsive tuning for collage polaroids on smaller screens */
+@media (max-width: 768px) {
+  .close-collage-btn {
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+  }
+
+  .collage-center-heart {
+    font-size: 2.8rem;
+  }
+}
